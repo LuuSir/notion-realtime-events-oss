@@ -1,0 +1,101 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "notion-realtime-events",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-15",
+  "workers_dev": true,
+  "rules": [
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.ttf"
+      ],
+      "fallthrough": true
+    },
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.sql",
+        "**/dashboard/*.html",
+        "**/*.css.txt",
+        "**/*.browser.js"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "NOTION_API_VERSION": "2026-03-11",
+    "NOTION_SELECTION_ENABLED": "false",
+    "NOTION_MCP_OAUTH_ENABLED": "false",
+    "ALLOWED_PAGE_IDS": "",
+    "ALLOWED_DATABASE_IDS": "",
+    "IGNORE_BOT_AUTHORS": "true",
+    "TRIGGER_ADAPTERS": "log",
+    "AI_ASYNC_ENABLED": "true",
+    "AUTO_REPLY_ENABLED": "false",
+    "AI_PROVIDER": "openai",
+    "AI_MODEL": "gpt-4.1-mini-2025-04-14",
+    "AI_DAILY_CALL_LIMIT": "20",
+    "AI_DAILY_USD_LIMIT": "0.50",
+    "AI_TOTAL_USD_LIMIT": "5.00",
+    "AI_CALL_USD_LIMIT": "0.03",
+    "AI_MAX_INPUT_BYTES": "12000",
+    "AI_MAX_INPUT_TOKENS": "24000",
+    "AI_MAX_OUTPUT_TOKENS": "1500",
+    "AI_CONVERSATION_TURNS": "4",
+    "AI_API_PROTOCOL": "responses",
+    "AI_BILLING_MODE": "metered",
+    "AI_JSON_MODE": "json_object",
+    "DEEPSEEK_THINKING": "enabled",
+    "DEEPSEEK_REASONING_EFFORT": "high",
+    "AI_MEDIA_ENABLED": "false",
+    "AI_IMAGE_MODEL": "gpt-image-2",
+    "AI_IMAGE_BILLING_MODE": "metered",
+    "AI_IMAGE_DAILY_LIMIT": "3"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "notion-realtime-events",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PAGE_JOBS",
+        "class_name": "PageQueue"
+      },
+      {
+        "name": "NOTION_MCP_AUTH",
+        "class_name": "NotionMcpAuth"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "ai-page-queue-v1",
+      "new_sqlite_classes": [
+        "PageQueue"
+      ]
+    },
+    {
+      "tag": "notion-mcp-auth-v1",
+      "new_sqlite_classes": [
+        "NotionMcpAuth"
+      ]
+    }
+  ]
+}

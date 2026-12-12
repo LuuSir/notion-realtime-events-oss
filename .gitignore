@@ -1,0 +1,25 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+.secrets/
+*.log
+dist/
+cf-auth-state.json
+
+# Local authentication, deployment snapshots and backups
+.cloudflare/
+*.zip
+d1-before*.json
+ai-live-verification.json
+ai-real-acceptance.json
+live-verification.json
+deployment-record.json
+*.pem
+*.key
+*.sqlite*
+*.db
+*.sql.gz
+coverage/
+*.local.json
+wrangler.local.jsonc

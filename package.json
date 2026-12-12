@@ -1,0 +1,34 @@
+{
+  "name": "notion-events",
+  "version": "1.0.0",
+  "description": "Webhook-driven Notion AI learning assistant with durable jobs and bounded costs",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply notion-realtime-events --local",
+    "db:migrate:remote": "wrangler d1 migrations apply notion-realtime-events --remote"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.4.2",
+    "@cloudflare/workers-types": "^5.20261015.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.151.0"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.27.0",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "htmlparser2": "^12.0.0"
+  },
+  "private": true
+}

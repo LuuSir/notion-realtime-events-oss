@@ -1,0 +1,18 @@
+{
+  "kind":"diagram","title":"50Ω 等分 Wilkinson 功分器（中心频率示意）","query":"","prompt":"",
+  "diagram":{"width":1000,"height":560,"elements":[
+    {"type":"text","x1":235,"y1":55,"x2":235,"y2":55,"label":"Equal-split Wilkinson divider at f0"},
+    {"type":"wire","x1":80,"y1":280,"x2":230,"y2":280,"label":"P1: 50 Ω"},
+    {"type":"node","x1":230,"y1":280,"x2":230,"y2":280,"label":""},
+    {"type":"wire","x1":230,"y1":280,"x2":230,"y2":150,"label":""},
+    {"type":"wire","x1":230,"y1":280,"x2":230,"y2":410,"label":""},
+    {"type":"transmission","x1":230,"y1":150,"x2":680,"y2":150,"label":"Zq = 70.7 Ω, length = λg/4"},
+    {"type":"transmission","x1":230,"y1":410,"x2":680,"y2":410,"label":"Zq = 70.7 Ω, length = λg/4"},
+    {"type":"node","x1":680,"y1":150,"x2":680,"y2":150,"label":""},
+    {"type":"node","x1":680,"y1":410,"x2":680,"y2":410,"label":""},
+    {"type":"resistor","x1":680,"y1":150,"x2":680,"y2":410,"label":"R = 100 Ω"},
+    {"type":"wire","x1":680,"y1":150,"x2":900,"y2":150,"label":"P2: 50 Ω"},
+    {"type":"wire","x1":680,"y1":410,"x2":900,"y2":410,"label":"P3: 50 Ω"},
+    {"type":"text","x1":200,"y1":510,"x2":200,"y2":510,"label":"R connects the two outputs; it is not connected to ground."}
+  ]}
+}
